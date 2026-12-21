@@ -93,11 +93,10 @@ The original reference implementation is available as:
 
 Three verification levels are provided:
 
-| Binary | What it checks |
-|--------|----------------|
-| `l2_verify` | Per-pixel CPU solver vs an independent CPU reference |
-| `l3_verify` | Per-pixel CPU solver vs CUDA batch solver, 1000 random pixels |
-| `l4_verify` | Full pipeline CPU vs CUDA on a real image |
+- Binary — What it checks
+- `l2_verify` — Per-pixel CPU solver vs an independent CPU reference
+- `l3_verify` — Per-pixel CPU solver vs CUDA batch solver, 1000 random pixels
+- `l4_verify` — Full pipeline CPU vs CUDA on a real image
 
 See `docs/VALIDATION.md` for the current results and the reason the
 pixel-level checks do not pass with a strict tolerance.
