@@ -133,3 +133,20 @@ results because the outer ALM loop can still diverge.
 MIT. See `LICENSE`. The reference implementation under
 `color-unmixing/` retains its original MIT license from the upstream
 repository.
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Algorithms (S10)
+- Rendering & Graphics (S09)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 6,163
+- Physical lines: 7,117
+- Code files: 42
+- Language breakdown: C/C++ 5,356 (86.9%); Shell/Bat/PS 807 (13.1%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
