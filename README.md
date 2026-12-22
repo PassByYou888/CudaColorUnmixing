@@ -15,6 +15,8 @@ This project re-implements the same pipeline with a CUDA backend and a
 backend-agnostic interface, so the CPU and CUDA paths can be compared
 on the same inputs.
 
+---
+
 ## What it does
 
 Given a 32-bit BGRA BMP, the pipeline decomposes the image into a set of
@@ -28,6 +30,8 @@ contains:
 
 Overlaying all layers reproduces the original image (alpha-add
 compositing, see the paper for details).
+
+---
 
 ## Architecture
 
@@ -47,14 +51,7 @@ The batch solver (`src/cuda/batch_solver.cu`) assigns one warp per pixel
 and runs L-BFGS + ALM entirely on the GPU. L-BFGS history, gradient
 buffers and the augmented Lagrangian state live in shared memory.
 
-## Requirements
-
-- CMake 3.25 or newer
-- Visual Studio 2022 with the C++ toolset
-- CUDA Toolkit 12.6 (tested)
-- Eigen 3 (via vcpkg)
-- NLopt (only for the reference `color-unmixing` target)
-- vcpkg with `x64-windows-static` triplet
+---
 
 ## Build
 
@@ -68,6 +65,8 @@ smoke tests and the verification binaries. Presets `cpu`, `cuda`,
 
 CUDA architectures are currently `52;61` in `CMakeLists.txt`. Adjust
 `CMAKE_CUDA_ARCHITECTURES` if you target different GPUs.
+
+---
 
 ## Usage
 
@@ -91,6 +90,8 @@ The original reference implementation is available as:
 .\build\cuda\color-unmixing\Release\color-unmixing.exe leaves.bmp out_ref
 ```
 
+---
+
 ## Verification
 
 Three verification levels are provided:
@@ -102,6 +103,8 @@ Three verification levels are provided:
 
 See `docs/VALIDATION.md` for the current results and the reason the
 pixel-level checks do not pass with a strict tolerance.
+
+---
 
 ## Known limitations
 
@@ -123,12 +126,16 @@ If bit-exact CPU/CUDA output is required, replace the warp reduction in
 costs roughly 10-30x performance and does not guarantee identical
 results because the outer ALM loop can still diverge.
 
+---
+
 ## References
 
 - Original paper: https://doi.org/10.1145/3002176
 - Original CPU implementation: https://github.com/yaksoy/ColorUnmixing
 - Green-screen keying via color unmixing (predecessor formulation):
   https://doi.org/10.1145/2980179.2980235
+
+---
 
 ## License
 
@@ -138,12 +145,25 @@ repository.
 
 ---
 
+## Requirements
+
+- CMake 3.25 or newer
+- Visual Studio 2022 with the C++ toolset
+- CUDA Toolkit 12.6 (tested)
+- Eigen 3 (via vcpkg)
+- NLopt (only for the reference `color-unmixing` target)
+- vcpkg with `x64-windows-static` triplet
+
+---
+
 ## Technology Systems
 
 Classified by source files:
 
 - Algorithms (S10)
 - Rendering & Graphics (S09)
+
+---
 
 ## Code Statistics
 
@@ -166,3 +186,9 @@ Classified by source files:
 - DeepSeek (deepseek-v4-pro daytime): about ¥31.88 ($4.49)
 - Claude (Claude Sonnet 5.5/5.6): about ¥68.60 ($9.66)
 - GPT (GPT-6.2 Sol): about ¥68.60 ($9.66)
+
+---
+
+## About the author
+
+**Lao Zhang (QQ: 600585)** — independent developer (PassByYou888), maintaining the Z-family open-source projects. Projects and feedback: <https://github.com/PassByYou888>.
